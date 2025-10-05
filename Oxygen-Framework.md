@@ -11,12 +11,12 @@ Transformations* package on your currently edited TEI XML file.
 
 ## Installation
 
-It's **not** required to clone the repository for using the XTriples
+It's **not** required to clone the repository for using the TEI DTS
 Oxygen framework. It's installable with a few clicks by using the
 following link:
 
 ```
-https://scdh.github.io/xtriples-micro/descriptor.xml
+https://scdh.github.io/dts-transformations/descriptor.xml
 ```
 
 Paste this link into the field **Show add-ons from** of the dialog
@@ -29,7 +29,7 @@ here!)](images/ox-install-new-addons.png)
 
 After clicking **Next&gt;**, do not forget to check the **I accept all
 terms of the end user license** on the next dialogue and hit
-**Next&gt;** again. You will then be warned that the XTriples
+**Next&gt;** again. You will then be warned that the TEI DTS
 framework is not signed with a signature. That's OK, we haven't
 implemented the signing yet in our deployment pipeline. Just click
 **Continue anyway**.
