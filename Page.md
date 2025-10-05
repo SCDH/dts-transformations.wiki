@@ -3,6 +3,9 @@
 Citeation trees for `<pb/>` and other milestone-like markup is
 hard. This document is an investigation on options that we have.
 
+For all approaches there's test case in
+[`test/john.xml`](https://github.com/SCDH/dts-transformations/blob/main/test/john.xml).
+
 | approach                                          | nice¹ ... | reasonable² citation tree | levels | $ref ... | $start+$end returns page correctly |
 |---------------------------------------------------|-----------|---------------------------|--------|----------|------------------------------------|
 | ??? unknown ???                                   | ✅        |                           | 1      | ✅       | neither required nor encouraged    |
