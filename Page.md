@@ -1,5 +1,8 @@
 # Citation trees for `<pb/>`
 
+Citeation trees for `<pb/>` and other milestone-like markup is
+hard. This document is an investigation on options that we have.
+
 | approach                                          | nice¹ ... | reasonable² citation tree | levels | $ref ... | $start+$end returns page correctly |
 |---------------------------------------------------|-----------|---------------------------|--------|----------|------------------------------------|
 | ??? unknown ???                                   | ✅        |                           | 1      | ✅       | neither required nor encouraged    |
