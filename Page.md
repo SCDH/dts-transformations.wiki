@@ -13,7 +13,7 @@ For all approaches there's test case in
 | [Simple](#simple)                                 | ✅        |                           | 1      | ❌       | ❌ (3)                             |
 | [One-level intersection](#one-level-intersection) | ❌        | ❌                        | 1      | ❌       | ❌                                 |
 | [Element construction](#element-construction) ❓  |           |                           | 1      |          |                                    |
-| [Two-level intersection](#two-level-intersection) | ❌        | ✅                        | 2      | ❌       | ❌                                 |
+| [Two-level intersection](#two-level-intersection) | ❌        | ✅❌                      | 2      | ❌       | ❌                                 |
 | [Second-level start end](#second-level-start-end) | ❌        | ✅                        | 2      | ❗(4)    | ✅                                 |
 
 Notes
