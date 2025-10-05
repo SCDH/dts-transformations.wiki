@@ -1,0 +1,271 @@
+{
+  "resource": {
+    "citationTrees": [
+      {
+        "@type": "CitationTree",
+        "citeStructure": [ {
+            "citeType": "book",
+            "@type": "CiteStructure",
+            "citeStructure": [ {
+                "citeType": "chapter",
+                "@type": "CiteStructure",
+                "citeStructure": [ {
+                    "citeType": "verse",
+                    "@type": "CiteStructure"
+                  } ]
+              } ]
+          } ]
+      },
+      {
+        "identifier": "page-milestones",
+        "@type": "CitationTree",
+        "citeStructure": [ {
+            "citeType": "page",
+            "@type": "CiteStructure"
+          } ]
+      },
+      {
+        "identifier": "page-content-by-intersection",
+        "@type": "CitationTree",
+        "citeStructure": [ {
+            "citeType": "page",
+            "@type": "CiteStructure"
+          } ]
+      },
+      {
+        "identifier": "page-content-xquery-like",
+        "@type": "CitationTree",
+        "citeStructure": [ {
+            "citeType": "page",
+            "@type": "CiteStructure"
+          } ]
+      },
+      {
+        "identifier": "page-content-by-intersection-2",
+        "@type": "CitationTree",
+        "citeStructure": [ {
+            "citeType": "page-beginning",
+            "@type": "CiteStructure",
+            "citeStructure": [ {
+                "citeType": "page-content",
+                "@type": "CiteStructure"
+              } ]
+          } ]
+      }
+    ],
+    "navigation": "https://example.org/api/dts/navigation/?down=2&resource=file:/home/clueck/src/scdh/tei-processing/dts-transformations/test/john.xml&tree=page-content-by-intersection",
+    "@type": "Resource",
+    "document": "https://example.org/api/dts/navigation/?down=2&resource=file:/home/clueck/src/scdh/tei-processing/dts-transformations/test/john.xml&tree=page-content-by-intersection",
+    "@id": "file:/home/clueck/src/scdh/tei-processing/dts-transformations/test/john.xml",
+    "collection": "https://example.org/api/dts/navigation/?down=2&resource=file:/home/clueck/src/scdh/tei-processing/dts-transformations/test/john.xml&tree=page-content-by-intersection"
+  },
+  "@context": "https://distributed-text-services.github.io/specifications/context/1.0rc1.json",
+  "dtsVersion": "1.0rc1",
+  "member": [
+    {
+      "level": 1,
+      "identifier": "p.1",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.1",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.2",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.3",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.4",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.2",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.5",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.6",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.3",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CiteableUnit"
+    }
+  ],
+  "@type": "Navigation",
+  "@id": "https://example.org/api/dts/navigation/?down=2&resource=file:/home/clueck/src/scdh/tei-processing/dts-transformations/test/john.xml&tree=page-content-by-intersection"
+}
