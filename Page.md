@@ -1,4 +1,4 @@
-# `<pb/>`
+# Citation trees for `<pb/>`
 
 | approach                                          | nice¹ ... | reasonable² citation tree | levels | $ref ... | $start+$end returns page correctly |
 |---------------------------------------------------|-----------|---------------------------|--------|----------|------------------------------------|
@@ -21,7 +21,7 @@ Notes
 4. By [algorithmic refinement](#refinement-of-the-algorithm)
 
 
-# Simple
+## Simple
 
 The most simple approach is to simply select the `<pb/>` elements:
 
@@ -342,7 +342,7 @@ made.
 How can we further improve this approach? How can we get the page out
 of the endpoint by specifying `ref=p.1`?
 
-# Breaking the barrier
+## Breaking the barrier
 
 Breaking the barrier seems only possible by bringing the specification
 forward again. There are two ways:
@@ -352,7 +352,7 @@ markup (but keep the set of elements and attributes as is)
 2. specify new attributes (and/or elements) on `<citeStructure>` and
 how they are to be processed
 
-## Refinement of the Algorithm
+### Refinement of the Algorithm
 
 The algorithm for processing citeStructure is defined by example in
 [SACRCS](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/SA.html#SACRCS)
