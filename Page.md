@@ -24,7 +24,7 @@ Notes
 2. A *reasonable* citation tree has one member per page on a distinct
    (the first) level, but may have additional levels.
 3. `<pb/>` of next page is contained in output
-4. By [algorithmic refinement](#refinement-of-the-algorithm)
+4. By [algorithmic refinement](#1-refinement-of-the-algorithm)
 
 
 ## Simple
@@ -52,21 +52,21 @@ target/bin/xslt.sh -config:saxon.he.xml -xsl:xsl/document.xsl -s:test/john.xml t
       "identifier": "p.1",
       "parent": null,
       "citeType": "page",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 1,
       "identifier": "p.2",
       "parent": null,
       "citeType": "page",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 1,
       "identifier": "p.3",
       "parent": null,
       "citeType": "page",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     }
   ],
 ```
@@ -266,56 +266,56 @@ target/bin/xslt.sh -config:saxon.he.xml -xsl:xsl/navigation.xsl -s:test/john.xml
       "identifier": "p.1",
       "parent": null,
       "citeType": "page",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 2,
       "identifier": "p.1.start",
       "parent": "p.1",
       "citeType": "page-start",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 2,
       "identifier": "p.1.end",
       "parent": "p.1",
       "citeType": "page-end",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 1,
       "identifier": "p.2",
       "parent": null,
       "citeType": "page",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 2,
       "identifier": "p.2.start",
       "parent": "p.2",
       "citeType": "page-start",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 2,
       "identifier": "p.2.end",
       "parent": "p.2",
       "citeType": "page-end",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 1,
       "identifier": "p.3",
       "parent": null,
       "citeType": "page",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     },
     {
       "level": 2,
       "identifier": "p.3.start",
       "parent": "p.3",
       "citeType": "page-start",
-      "@type": "CiteableUnit"
+      "@type": "CitableUnit"
     }
   ],
 ```
@@ -351,28 +351,91 @@ of the endpoint by specifying `ref=p.1`?
 ## Breaking the barrier
 
 Breaking the barrier seems only possible by bringing the specification
-forward again. There are two ways:
+forward again. There are several ways:
 
 1. make the algorithmic part of the specs suitable for milestone-like
-markup (but keep the set of elements and attributes as is)
-2. specify new attributes (and/or elements) on `<citeStructure>` and
-how they are to be processed
+   markup (but keep the set of elements and attributes as is)
+2. add information about the 'situation' in the output of the
+   navigation endpoint which a conforming client can evaluate
+   (HATEOS-based solution)
+3. specify new attributes (and/or elements) on `<citeStructure>` and
+   how they are to be processed (TEI-based solution)
 
-### Refinement of the Algorithm
+The following stays in the border of 1 and 2. Both base base
+introducing a new term: *virtual sub-forrest*.
+
+### Virtual Sub-Forrest
 
 The algorithm for processing citeStructure is defined by example in
 [SACRCS](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/SA.html#SACRCS)
 and in the reference for
 [`citeStructure/@match`](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-citeStructure.html#tei_att.match)
 
-The spec for `ref` on the [document end
-point](https://distributed-text-services.github.io/specifications/versions/1.0rc1/#document-endpoint)
-is also envolved:
+More important, let's focus on the spec for `ref` on the [document end
+point](https://distributed-text-services.github.io/specifications/versions/1.0rc1/#document-endpoint):
 
 > The string identifier of a single node in the CitationTree for the
 > Resource, used as the root for the sub-tree to be reconstructed.
 
-We could add to this rule for `ref` on the **document endpoint**:
+
+Let's introduce a new term, which is opposed to *sub-tree*:
+
+> Def: A node in the CitationTree at the level N node has *virtual
+> sub-trees* as opposed to its (real) sub-tree, when a level N+1 child
+> reconstructs a node outside of the single node's (real) sub-tree
+> reconstructed from the level N node.
+
+> Def: The *virtual sub-forrest* of a level N node in the citation
+> tree encompasses all document nodes starting from the first through
+> the last node in document order which are reconstructed from its
+> first and last level N+1 children in the citetation tree.
+
+Non-normative comment:
+
+> The notion of *virtual sub-forrest* de-couples the hierarchy
+> introduced by a citation tree from the document hierarchy. This is
+> useful for citation trees constructed from milestone-like markup,
+> e.g. TEI's `<pb n="42"/>`.
+
+### 1 Refinement of the algorithm
+
+Let's modify this from the specs of the document endpoint:
+
+> The string identifier of a single node in the CitationTree for the
+> Resource, used as the root for the sub-tree to be reconstructed.
+
+We could extend this with the underlined phrase:
+
+> The string identifier of a single node in the CitationTree for the
+> Resource, used as the root for the sub-tree __or the virtual
+> sub-forrest__ to be reconstructed.
+
+This would turn the [Second level start end](#second-level-start-end)
+approach into `$ref`-✅!
+
+
+```xml
+<refsDecl n="page-level2-start-end">
+    <citeStructure unit="page" match="//body//pb" use="@n" delim="p.">
+		<citeStructure unit="page-start" match="self::pb"
+			use="''" delim=".start"/>
+		<citeStructure unit="page-end" match="self::pb/following::pb[1]/preceding::node()[1]"
+			use="''" delim=".end"/>
+	</citeStructure>
+</refsDecl>
+```
+
+The document node reconstructed from `page-end` are virtual sub-trees
+of the sub-tree constructed from `page` members. Thus, the *virtual
+sub-forrest* of a page member is all the nodes from page start to page
+end.
+
+
+
+
+
+
+* OLD and REWRITTEN text
 
 > If the sub-tree identified by `$ref` on level N encompasses a single
 > node that has no children (no non-attribute children) and if there
