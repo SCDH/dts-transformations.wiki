@@ -434,7 +434,14 @@ accordingly, the value of
 is just a `tei.enumerated`, but not a `tei.pointer`. Thus, the turtle
 serialization of a member of the page citation tree looks like this:
 
+```shell
+target/bin/xslt.sh -config:saxon.he.xml -xsl:xsl/navigation.xsl -s:test/john.xml tree=page-level2-start-end | target/bin/riot.sh --syntax=jsonld --out=ttl
+```
+
+
 ```turtle
+...
+
 _:b0    a       <https://w3id.org/dts/api#CitableUnit> ;
         <https://w3id.org/dts/api#citeType>  "page" ;
         <https://w3id.org/dts/api#identifier>  "p.1" ;
@@ -445,6 +452,8 @@ _:b1    a       <https://w3id.org/dts/api#CitableUnit> ;
         <https://w3id.org/dts/api#identifier>  "p.1.start" ;
         <https://w3id.org/dts/api#level>  2 ;
         <https://w3id.org/dts/api#parent>  "p.1" .
+
+...
 ```
 
 Building the follow-up processing of a client on a **string literal**
