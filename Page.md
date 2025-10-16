@@ -459,8 +459,10 @@ getting the right start and end members of a page, but not on
 DTS builds on [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS), and
 this is a strength of the specs.
 
-Let's add some explicit information to the citation tree members,
-which a client can evaluate to get the content of a page:
+Let's take the [Second-level start end](#second-level-start-end)
+approach a step further and add some explicit information to the
+citation tree members, which a client can evaluate to get the content
+of a page:
 
 ```xml
          <refsDecl n="page-hateoas">
@@ -478,6 +480,10 @@ which a client can evaluate to get the content of a page:
 This shifts convention to information: It's now explicit, that the
 range of page N start a member `p.N.start` and ends at `p.N.end`
 (inclusive). Here's the `page-hateoas` citation tree:
+
+```shell
+target/bin/xslt.sh -config:saxon.he.xml -xsl:xsl/navigation.xsl -s:test/john.xml tree=page-hateoas
+```
 
 ```json
   "member": [
@@ -515,7 +521,8 @@ encompassing the subtrees constructed for the member given as
 `dts:startMember` to the subtree constructed for the member given as
 `dts:endMember`. Alternatively, we could also express this in the
 members properties by kind of `rdf:type` or so. But at least, a client
-needs the member names explicitly.
+needs the member names explicitly, like in this rather minimal, but
+technically sound citation tree.
 
 
 TODO: Suggest this solution to the DTS team!
