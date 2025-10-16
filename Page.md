@@ -8,14 +8,14 @@ complicated. This document is an investigation on options that we have.
 For all approaches there's test case in
 [`test/john.xml`](https://github.com/SCDH/dts-transformations/blob/main/test/john.xml).
 
-| approach                                          | technically sound¹ cit. tree | dinky² cit. tree | levels | $ref ... | $start+$end returns page correctly |
-|---------------------------------------------------|------------------------------|------------------|--------|----------|------------------------------------|
-| [Simple](#simple)                                 | ❌                           | ✅               | 1      | ❌       | ❌ (3)                             |
-| [One-level intersection](#one-level-intersection) | ❌                           | ❌               | 1      | ❌       | ❌                                 |
-| [Element construction](#element-construction) ❓  |                              |                  | 1      |          |                                    |
-| [Two-level intersection](#two-level-intersection) | ❌                           | ✅               | 2      | ❌       | ❌                                 |
-| [Second-level start end](#second-level-start-end) | ❌                           | ✅               | 2      | ❌       | ✅                                 |
-| [HATEOS-based](#HATEOAS)                          | ✅                           |                  | 2      |          | ✅                                 |
+| approach                                          | technically sound¹ cit. tree | dinky² cit. tree | levels | $ref  returns page correctly | $start+$end returns page correctly |
+|---------------------------------------------------|------------------------------|------------------|--------|------------------------------|------------------------------------|
+| [Simple](#simple)                                 | ❌                           | ✅               | 1      | ❌                           | ❌ (3)                             |
+| [One-level intersection](#one-level-intersection) | ❌                           | ❌               | 1      | ❌                           | ❌                                 |
+| [Element construction](#element-construction) ❓  |                              |                  | 1      |                              |                                    |
+| [Two-level intersection](#two-level-intersection) | ❌                           | ✅               | 2      | ❌                           | ❌                                 |
+| [Second-level start end](#second-level-start-end) | ❌                           | ✅               | 2      | ❌                           | ✅                                 |
+| [HATEOS-based](#HATEOAS)                          | ✅                           |                  | 2      |                              | ✅                                 |
 
 Notes
 
