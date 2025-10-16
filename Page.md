@@ -1,20 +1,20 @@
 # Citation trees for `<pb/>`
 
-Citeation trees for `<pb/>` and other milestone-like markup is
-hard. This document is an investigation on options that we have.
+Citeation trees for `<pb/>` and other milestone-like markup are
+complicated. This document is an investigation on options that we have.
 
 For all approaches there's test case in
 [`test/john.xml`](https://github.com/SCDH/dts-transformations/blob/main/test/john.xml).
 
 | approach                                          | nice¹ ... | reasonable² citation tree | levels | $ref ... | $start+$end returns page correctly |
 |---------------------------------------------------|-----------|---------------------------|--------|----------|------------------------------------|
-| ??? unknown ???                                   | ✅        |                           | 1      | ✅       | neither required nor encouraged    |
+| ??? probably impossible ???                       | ✅        |                           | 1      | ✅       | neither required nor encouraged    |
 |---------------------------------------------------|-----------|---------------------------|--------|----------|------------------------------------|
 | [Simple](#simple)                                 | ✅        |                           | 1      | ❌       | ❌ (3)                             |
 | [One-level intersection](#one-level-intersection) | ❌        | ❌                        | 1      | ❌       | ❌                                 |
 | [Element construction](#element-construction) ❓  |           |                           | 1      |          |                                    |
 | [Two-level intersection](#two-level-intersection) | ❌        | ✅❌                      | 2      | ❌       | ❌                                 |
-| [Second-level start end](#second-level-start-end) | ❌        | ✅                        | 2      | ❗(4)    | ✅                                 |
+| [Second-level start end](#second-level-start-end) | ❌        | ✅                        | 2      | ❌       | ✅                                 |
 
 Notes
 
@@ -24,7 +24,6 @@ Notes
 2. A *reasonable* citation tree has one member per page on a distinct
    (the first) level, but may have additional levels.
 3. `<pb/>` of next page is contained in output
-4. By [algorithmic refinement](#1-refinement-of-the-algorithm)
 
 
 ## Simple
@@ -353,16 +352,22 @@ of the endpoint by specifying `ref=p.1`?
 Breaking the barrier seems only possible by bringing the specification
 forward again. There are several ways:
 
-1. make the algorithmic part of the specs suitable for milestone-like
-   markup (but keep the set of elements and attributes as is)
-2. add information about the 'situation' in the output of the
+1. add information about the 'situation' in the output of the
    navigation endpoint which a conforming client can evaluate
    (HATEOS-based solution)
+2. make the algorithmic part of the specs suitable for milestone-like
+   markup (but keep the set of elements and attributes as is)
 3. specify new attributes (and/or elements) on `<citeStructure>` and
    how they are to be processed (TEI-based solution)
 
-The following stays in the border of 1 and 2. Both base base
-introducing a new term: *virtual sub-forrest*.
+The following stays in the border of 1, because telling the client
+what to do next in the guiding principle of HATEOAS and
+it's very simple.
+
+
+# OLDER text
+
+It introduces a new term: *virtual sub-forrest*.
 
 ### Virtual Sub-Forrest
 
