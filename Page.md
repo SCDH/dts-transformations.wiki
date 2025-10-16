@@ -94,18 +94,15 @@ target/bin/xslt.sh -config:saxon.he.xml -xsl:xsl/document.xsl -s:test/john.xml t
 ```xml
 <?xml version="1.0" encoding="UTF-8"?><TEI xmlns="http://www.tei-c.org/ns/1.0"><dts:wrapper xmlns:dts="https://w3id.org/api/dts#"><pb n="1"/>
          
-            <head>The book of John</head>The book of John
+            <head>The book of John</head>
             
                <milestone unit="theme" xml:id="creation-start"/>
                <l n="1">In the beginning was the Word, and the Word was with God, and the Word was
-                  God.</l>In the beginning was the Word, and the Word was with God, and the Word was
-                  God.
-               <l n="2">He was with God in the beginning.</l>He was with God in the beginning.
+                  God.</l>
+               <l n="2">He was with God in the beginning.</l>
                <l n="3">Through him all things were made; without him nothing was made that has been
-                  made.</l>Through him all things were made; without him nothing was made that has been
-                  made.
-               <l n="4">In him was life, and that life was the light of all mankind.</l>In him was life, and that life was the light of all mankind.
-               <pb n="2"/></dts:wrapper></TEI>
+                  made.</l>
+               In him was life, and that life was the light<pb n="2"/></dts:wrapper></TEI>
 ```
 
 
