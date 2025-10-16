@@ -1,14 +1,12 @@
 # Citation trees for `<pb/>`
 
-Citeation trees for `<pb/>` and other milestone-like markup are
+Citation trees for `<pb/>` and other milestone-like markup are
 complicated. This document is an investigation on options that we have.
 
 For all approaches there's test case in
 [`test/john.xml`](https://github.com/SCDH/dts-transformations/blob/main/test/john.xml).
 
 | approach                                          | nice¹ ... | reasonable² citation tree | levels | $ref ... | $start+$end returns page correctly |
-|---------------------------------------------------|-----------|---------------------------|--------|----------|------------------------------------|
-| ??? probably impossible ???                       | ✅        |                           | 1      | ✅       | neither required nor encouraged    |
 |---------------------------------------------------|-----------|---------------------------|--------|----------|------------------------------------|
 | [Simple](#simple)                                 | ✅        |                           | 1      | ❌       | ❌ (3)                             |
 | [One-level intersection](#one-level-intersection) | ❌        | ❌                        | 1      | ❌       | ❌                                 |
@@ -165,7 +163,6 @@ Want's going wrong here?
 Sequence-flatting is the party pooper! The `for ... return` ends up in
 a single sequence, that encompasses all nodes following the p.1 mark. 
 
-
 #### Element construction
 
 So this could only work, if we could wrap the intersection-based
@@ -232,6 +229,14 @@ of the *DTS transformation*: node identity und node tracking.
 This improves the citation tree on level 1, but level 2 still suffers
 from the same problem as the one-level intersection approach.
 
+### There's no `ref` solution
+
+At this point, we have to **shift away from the idea to get the page
+content simply by providing the page identifier in the `ref`
+parameter**. This will not work, because `<pb/>` is a milestone-like
+element which does not contain the content and because providing a
+sequence of nodes via `citeStructure/@match` will result in a sequence
+of members made up from this sequence of nodes.
 
 
 ## Second level start end
@@ -330,42 +335,211 @@ The result is correct:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?><TEI xmlns="http://www.tei-c.org/ns/1.0"><dts:wrapper xmlns:dts="https://w3id.org/api/dts#"><pb n="1"/>
-
-<head>The book of John</head>The book of John
-
-<milestone unit="theme" xml:id="creation-start"/>
-<l n="1">In the beginning was the Word, and the Word was with God, and the Word was
-God.</l>In the beginning was the Word, and the Word was with God, and the Word was
-God.
-  <l n="2">He was with God in the beginning.</l>He was with God in the beginning.
-  <l n="3">Through him all things were made; without him nothing was made that has been
-made.</l>Through him all things were made; without him nothing was made that has been
-made.
-  In him was life, and that life was the light</dts:wrapper></TEI>
+         
+            <head>The book of John</head>
+            
+               <milestone unit="theme" xml:id="creation-start"/>
+               <l n="1">In the beginning was the Word, and the Word was with God, and the Word was
+                  God.</l>
+               <l n="2">He was with God in the beginning.</l>
+               <l n="3">Through him all things were made; without him nothing was made that has been
+                  made.</l>
+               In him was life, and that life was the light</dts:wrapper></TEI>
 ```
+
+But there's still a problem: How does a client now, that the content
+of page N is available via `start=p.N.start&end=p.N.end`?
+
+### The Client perspective
+
+Let'take the perspective of a client. We're kind of dumb. For the
+default citation tree we get something like
+
+```json
+  "member": [
+    {
+      "level": 1,
+      "identifier": "John",
+      "parent": null,
+      "citeType": "book",
+      "@type": "CitableUnit"
+    },
+    {
+      "level": 2,
+      "identifier": "John:1",
+      "parent": "John",
+      "citeType": "chapter",
+      "@type": "CitableUnit"
+    },
+    {
+      "level": 3,
+      "identifier": "John:1:1",
+      "parent": "John:1",
+      "citeType": "verse",
+      "@type": "CitableUnit"
+    },
+    /* ... */
+  ]	  
+```
+
+And for the page citation tree we get something like
+
+```json
+  "member": [
+    {
+      "level": 1,
+      "identifier": "p.1",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CitableUnit"
+    },
+    {
+      "level": 2,
+      "identifier": "p.1.start",
+      "parent": "p.1",
+      "citeType": "page-start",
+      "@type": "CitableUnit"
+    },
+    {
+      "level": 2,
+      "identifier": "p.1.end",
+      "parent": "p.1",
+      "citeType": "page-end",
+      "@type": "CitableUnit"
+    },
+    {
+      "level": 1,
+      "identifier": "p.2",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CitableUnit"
+    },
+```
+
+In both cases, there's nothing but information about levels, about
+cite types and the member's identifier. But in the first case, the
+contents of a unit are retrieved by `ref` and in the other by `start`
+and `end`. Can we build on the `citeType` information alone, to
+distinguish between the two types of follow-up requests for getting
+content?
+
+According to the [LOD
+@context](https://distributed-text-services.github.io/specifications/context/1.0rc1.json),
+the value of the `citeType` is just of type **string literal**; and
+accordingly, the value of
+[`citeStructure/@unit`](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-citeStructure.html#tei_att.unit)
+is just a `tei.enumerated`, but not a `tei.pointer`. Thus, the turtle
+serialization of a member of the page citation tree looks like this:
+
+```turtle
+_:b0    a       <https://w3id.org/dts/api#CitableUnit> ;
+        <https://w3id.org/dts/api#citeType>  "page" ;
+        <https://w3id.org/dts/api#identifier>  "p.1" ;
+        <https://w3id.org/dts/api#level>  1 .
+ 
+_:b1    a       <https://w3id.org/dts/api#CitableUnit> ;
+        <https://w3id.org/dts/api#citeType>  "page-start" ;
+        <https://w3id.org/dts/api#identifier>  "p.1.start" ;
+        <https://w3id.org/dts/api#level>  2 ;
+        <https://w3id.org/dts/api#parent>  "p.1" .
+```
+
+Building the follow-up processing of a client on a **string literal**
+instead of a LOD term, i.e. a URI, would be a bit weak.
+
+And even if we did this, we would have to build on **conventions** for
+getting the right start and end members of a page, but not on
+**explicit information**.
+
+### HATEOAS
+
+DTS builds on [HATEOAS](https://en.wikipedia.org/wiki/HATEOAS), and
+this is a strength of the specs.
+
+Let's add some explicit information to the citation tree members,
+which a client can evaluate to get the content of a page:
+
+```xml
+         <refsDecl n="page-hateoas">
+            <citeStructure unit="page" match="//body//pb" use="@n" delim="p.">
+               <citeData use="'p.' || @n || '.start'" property="https://w3id.org/dts/api#startMember"/>
+               <citeData use="'p.' || @n || '.end'" property="https://w3id.org/dts/api#endMember"/>
+               <citeStructure unit="page-start" match="self::pb"
+                  use="''" delim=".start"/>
+               <citeStructure unit="page-end" match="self::pb/following::pb[1]/preceding::node()[1]"
+                  use="''" delim=".end"/>
+            </citeStructure>
+         </refsDecl>
+```
+
+This shifts convention to information: It's now explicit, that the
+range of page N start a member `p.N.start` and ends at `p.N.end`
+(inclusive). Here's the `page-hateoas` citation tree:
+
+```json
+  "member": [
+    {
+      "level": 1,
+      "dts:startMember": "p.1.start",
+      "identifier": "p.1",
+      "parent": null,
+      "citeType": "page",
+      "@type": "CitableUnit",
+      "dts:endMember": "p.1.end"
+    },
+    {
+      "level": 2,
+      "identifier": "p.1.start",
+      "parent": "p.1",
+      "citeType": "page-start",
+      "@type": "CitableUnit"
+    },
+    {
+      "level": 2,
+      "identifier": "p.1.end",
+      "parent": "p.1",
+      "citeType": "page-end",
+      "@type": "CitableUnit"
+    },
+    /*...*/
+  ]
+```
+
+That's the minimum required information. We could deposit in an OWL
+ontology, that a `dts:CitableUnit` which has `dts:startMember` and
+`dts:endMember` properties has kind of virtual constructed subforrest
+encompassing the subtrees constructed for the member given as
+`dts:startMember` to the subtree constructed for the member given as
+`dts:endMember`. Alternatively, we could also express this in the
+members properties by kind of `rdf:type` or so. But at least, a client
+needs the member names explicitly.
+
+
+TODO: Suggest this solution to the DTS team!
+
+
+# OLDER and abandoned text
 
 How can we further improve this approach? How can we get the page out
 of the endpoint by specifying `ref=p.1`?
+
 
 ## Breaking the barrier
 
 Breaking the barrier seems only possible by bringing the specification
 forward again. There are several ways:
 
-1. add information about the 'situation' in the output of the
+1. make the algorithmic part of the specs suitable for milestone-like
+   markup (but keep the set of elements and attributes as is)
+2. add information about the 'situation' in the output of the
    navigation endpoint which a conforming client can evaluate
    (HATEOS-based solution)
-2. make the algorithmic part of the specs suitable for milestone-like
-   markup (but keep the set of elements and attributes as is)
 3. specify new attributes (and/or elements) on `<citeStructure>` and
    how they are to be processed (TEI-based solution)
 
 The following stays in the border of 1, because telling the client
 what to do next in the guiding principle of HATEOAS and
 it's very simple.
-
-
-# OLDER text
 
 It introduces a new term: *virtual sub-forrest*.
 
