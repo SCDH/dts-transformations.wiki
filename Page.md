@@ -157,6 +157,8 @@ Since the intersective node range must be constructed for each `<pb/>`
 </refsDecl>
 ```
 
+But the resulting citation tree looks really weird with tons of
+members with empty-string identifiers and so on.
 
 Want's going wrong here?
 
