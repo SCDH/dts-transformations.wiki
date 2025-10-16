@@ -477,7 +477,7 @@ of a page:
          </refsDecl>
 ```
 
-This shifts convention to information: It's now explicit, that the
+This shifts from convention to information: It's now explicit, that the
 range of page N start a member `p.N.start` and ends at `p.N.end`
 (inclusive). Here's the `page-hateoas` citation tree:
 
