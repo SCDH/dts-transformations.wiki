@@ -1,26 +1,29 @@
 # Citation trees for `<pb/>`
 
+; tldr: see [HATEOS-based solution](#HATEOAS)
+
 Citation trees for `<pb/>` and other milestone-like markup are
 complicated. This document is an investigation on options that we have.
 
 For all approaches there's test case in
 [`test/john.xml`](https://github.com/SCDH/dts-transformations/blob/main/test/john.xml).
 
-| approach                                          | nice¹ ... | reasonable² citation tree | levels | $ref ... | $start+$end returns page correctly |
-|---------------------------------------------------|-----------|---------------------------|--------|----------|------------------------------------|
-| [Simple](#simple)                                 | ✅        |                           | 1      | ❌       | ❌ (3)                             |
-| [One-level intersection](#one-level-intersection) | ❌        | ❌                        | 1      | ❌       | ❌                                 |
-| [Element construction](#element-construction) ❓  |           |                           | 1      |          |                                    |
-| [Two-level intersection](#two-level-intersection) | ❌        | ✅❌                      | 2      | ❌       | ❌                                 |
-| [Second-level start end](#second-level-start-end) | ❌        | ✅                        | 2      | ❌       | ✅                                 |
+| approach                                          | technically sound¹ cit. tree | dinky² cit. tree | levels | $ref ... | $start+$end returns page correctly |
+|---------------------------------------------------|------------------------------|------------------|--------|----------|------------------------------------|
+| [Simple](#simple)                                 | ❌                           | ✅               | 1      | ❌       | ❌ (3)                             |
+| [One-level intersection](#one-level-intersection) | ❌                           | ❌               | 1      | ❌       | ❌                                 |
+| [Element construction](#element-construction) ❓  |                              |                  | 1      |          |                                    |
+| [Two-level intersection](#two-level-intersection) | ❌                           | ✅               | 2      | ❌       | ❌                                 |
+| [Second-level start end](#second-level-start-end) | ❌                           | ✅               | 2      | ❌       | ✅                                 |
+| [HATEOS-based](#HATEOAS)                          | ✅                           |                  | 2      |          | ✅                                 |
 
 Notes
 
-1. A *nice* citation tree is one that needs one level and has one
-   member per page. Each *nice* citation tree is also a *reasonable*
-   citation tree.
-2. A *reasonable* citation tree has one member per page on a distinct
-   (the first) level, but may have additional levels.
+1. A *technically sound* citation tree has one member per page on the
+   first level and offers a client enough information, to query the
+   contents of page N.
+2. A *dinky* citation tree has one member per page on a distinct
+   (the first) level and thus looks nice, but falls short in some aspekt.
 3. `<pb/>` of next page is contained in output
 
 
@@ -34,7 +37,7 @@ The most simple approach is to simply select the `<pb/>` elements:
 </refsDecl>
 ```
 
-This gives us a nice citation tree:
+This gives us a citation tree, that first looks nice:
 
 ```shell
 target/bin/xslt.sh -config:saxon.he.xml -xsl:xsl/document.xsl -s:test/john.xml tree=page-simple
@@ -256,7 +259,7 @@ sequence:
 </refsDecl>
 ```
 
-We do not get a *nice*, but a *reasonable* citation tree from this:
+We get a *reasonable* citation tree from this:
 
 
 ```shell
@@ -347,8 +350,9 @@ The result is correct:
                In him was life, and that life was the light</dts:wrapper></TEI>
 ```
 
-But there's still a problem: How does a client now, that the content
-of page N is available via `start=p.N.start&end=p.N.end`?
+But there's still a problem: The citation tree is not technically
+sound! How does a client now, that the content of page N is available
+via `start=p.N.start&end=p.N.end`?
 
 ### The Client perspective
 
