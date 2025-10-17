@@ -1,5 +1,7 @@
 # Alignment with the Web Annotation Data Model
 
+**This is a suggestion**
+
 Imagine, we have a *knowledge graph* with statements about passages of
 texts and we are using URIs to the document endpoint to identify these
 passages. E.g. the statement, that John:1:3 is the archetype of the DIY
