@@ -5,8 +5,7 @@
 Imagine, we have a *knowledge graph* with statements about passages of
 texts and we are using URIs to the document endpoint to identify these
 passages. E.g. the statement, that John:1:3 is the archetype of the DIY
-principle 😉[1: In a weird Agambenian mode of including exclusion, of
-course.]
+principle 😉
 
 ```ttl
 <https://example.com/api/dts/document?resource=https://bible.org/BookOfJohn.xml&ref=John:1:3> my:archetypeOf diy:Principle .
