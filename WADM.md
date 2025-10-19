@@ -8,7 +8,7 @@ passages. E.g. the statement, that John:1:3 is the archetype of the DIY
 principle 😉
 
 ```ttl
-<https://example.com/api/dts/document?resource=https://bible.org/BookOfJohn.xml&ref=John:1:3> my:archetypeOf diy:Principle .
+<https://example.com/api/dts/document?resource=https://coexist.org/b/john.xml&ref=John:1:3> my:archetypeOf diy:Principle .
 ```
 
 Nice. However. that's not sufficient.
@@ -16,7 +16,7 @@ Nice. However. that's not sufficient.
 There is much information enclosed in the URI. But we do not want to
 parse the URI. We want statements, that describe the RDF resource
 which is identified by the URI
-`https://example.com/api/dts/document?resource=https://bible.org/BookOfJohn.xml&ref=John:1:3`. We
+`https://example.com/api/dts/document?resource=https://coexist.org/b/john.xml&ref=John:1:3`. We
 want triples that tell us what that is.
 
 DTS does not provide the properties and classes for formalizing the
@@ -78,13 +78,13 @@ two ways:
 @prefix my: <http://onto.me/theory/> .
 @prefix diy: <...> .
 
-<https://example.com/api/dts/document?resource=https://bible.org/BookOfJohn.xml&ref=John:1:3>
+<https://example.com/api/dts/document?resource=https://coexist.org/b/john.xml&ref=John:1:3>
     a oa:SpecificResource ;
-    oa:hasSource <https://bible.org/BookOfJohn.xml> ;
+    oa:hasSource <https://coexist.org/b/john.xml> ;
     oa:hasSelector [
         a oa:FragmentSelector
         dcterms:conformsTo <https://w3id.org/dts/api#> ;
-        rdf:value "ref=John:1:3"
+        rdf:value "tree=wadm&ref=John:1:3"
         ] ;
     oa:hasSelector [
         a oa:XPathSelector ;
@@ -175,3 +175,45 @@ The members of the `wadm` citation look like this:
 
 Here's the SPARQL query:
 
+
+Let's apply this!
+
+First generate NTriples file `graph.n3` from navagation entpoint data
+for `test/john.xml` and its `wadm` citation tree:
+
+```shell
+target/bin/xslt.sh -config:test/saxon.xml -xsl:xsl/navigation.xsl -s:test/john.xml tree=wadm resource=https://coexist.org/b/john.xml | target/bin/riot.sh --syntax=jsonld --out=ntriples > graph.n3
+```
+
+Then use SPARQL to construct the desired graph from that `graph.n3`:
+
+```shell
+target/bin/sparql.sh  --query=sparql/wadm-with-ref.rq --data=graph.n3
+```
+
+
+```turtle
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dts:     <https://w3id.org/dts/api#> .
+@prefix oa:      <http://www.w3.org/ns/oa#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+ 
+<https://example.com/api/dts/document?resource=https://coexist.org/b/john.xml&ref=John:1:3>
+        rdf:type        oa:SpecificResource;
+        oa:hasSelector  [ rdf:type            oa:FragmentSelector;
+                          rdf:value           "tree=wadm&ref=John:1:3";
+                          dcterms:conformsTo  dts:;
+                          dts:isMember        [ rdf:type        dts:CiteableUnit;
+                                                dts:citeType    "verse";
+                                                dts:fromTree    "wadm";
+                                                dts:identifier  "John:1:3";
+                                                dts:level       3;
+                                                dts:parent      "John:1"
+                                              ]
+                        ];
+        oa:hasSelector  [ rdf:type   oa:XPathSelector;
+                          rdf:value  "/Q{http://www.tei-c.org/ns/1.0}TEI[1]/Q{http://www.tei-c.org/ns/1.0}text[1]/Q{http://www.tei-c.org/ns/1.0}body[1]/Q{http://www.tei-c.org/ns/1.0}lg[1]/Q{http://www.tei-c.org/ns/1.0}lg[1]/Q{http://www.tei-c.org/ns/1.0}l[3]"
+                        ];
+        oa:hasSource    <https://coexist.org/b/john.xml>;
+        dts:citeType    "verse" .
+```
