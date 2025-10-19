@@ -104,9 +104,13 @@ OA-Fragment style is still unspecified. Let's change this!
 How can we generate such a RDF-based description of the document part?
 Do we need an other endpoint? Good news: No. We can get it from the
 LOD returned by the navigation endpoint by applying a SPARQL construct
-query on it. However, we need some parameters for the SPARQL query,
-which could be transferred e.g. by response headers. And we can
-provide the value for the XPathSelector in the citation tree:
+query on it. We need some parameters for the SPARQL query, but a
+client knows them from his query to the document endpoint: the query
+URL, the citation tree and the ref parameter (or start and end).
+
+
+Everyting else needed can be provided in the citation tree, especially
+the value for the XPathSelector:
 
 ```xml
 <refsDecl n="wadm" default="false">
@@ -121,6 +125,10 @@ provide the value for the XPathSelector in the citation tree:
   </citeStructure>
 </refsDecl>
 ```
+
+There's an analogous example in
+[`test/john.xml`](https://github.com/scdh/dts-transformations/test/john.xml).
+
 
 ```shell
 target/bin/xslt.sh -config:test/saxon.xml -xsl:xsl/navigation.xsl -s:test/john.xml tree=wadm
@@ -175,6 +183,67 @@ The members of the `wadm` citation look like this:
 
 Here's the SPARQL query:
 
+```sparql
+# SPARQL for constructing a WADM selector for the output of the
+# document endpoint queried with a ref parameter. The input graph must
+# be the output of a navigation endpoint for the same citation tree of
+# the same resource.
+#
+# Parameters to be set:
+#
+# ?PARAMTREE - the label of the citation tree, empty string for default
+# ?PARAMREF - the identifier member passed to the document enpoint as ref parameter
+# ?PARAMURI - the document query URL 
+
+PREFIX dts: <https://w3id.org/dts/api#>
+PREFIX oa:  <http://www.w3.org/ns/oa#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+
+CONSTRUCT {
+  ?PARAMURI rdf:type oa:SpecificResource .
+  ?PARAMURI oa:hasSource ?resource .
+  ?PARAMURI oa:hasSelector _:xps .
+  _:xps rdf:type oa:XPathSelector .
+  _:xps rdf:value ?xpath .
+  ?PARAMURI oa:hasSelector _:fgs .
+  _:fgs rdf:type oa:FragmentSelector .
+  _:fgs dcterms:conformsTo dts: .
+  _:fgs rdf:value ?DTSSEL .
+
+  # _:fgs dts:isMember _:m .
+  # _:m dts:identifier ?PARAMREF .
+  # _:m dts:citeType ?citeType .
+  # _:m rdf:type dts:CiteableUnit .
+  # _:m dts:fromTree ?PARAMTREE .
+  # _:m dts:level ?level .
+  # _:m dts:parent ?parent .
+
+  ?PARAMURI dts:citeType ?citeType .
+}
+
+WHERE {
+
+  # ?PARAM* must be passed in as parameters
+  BIND("wadm" as ?PARAMTREE) . # empty value means the default tree?
+  BIND("John:1:3" as ?PARAMREF) .
+  BIND(<https://example.com/api/dts/document?resource=https://coexist.org/b/john.xml&ref=John:1:3> as ?PARAMURI) .
+
+
+  BIND(CONCAT("tree=", STR($PARAMTREE), "&ref=", STR(?PARAMREF)) as ?DTSSEL) .
+
+  ?resource rdf:type dts:Resource .
+  ?member rdf:type dts:CitableUnit .
+  ?member dts:identifier ?PARAMREF .
+  ?member dts:xpath ?xpath .
+  ?member dts:citeType ?citeType .
+  ?member dts:level ?level .
+  ?member dts:parent ?parent .
+
+}
+```
+
 
 Let's apply this!
 
@@ -202,14 +271,7 @@ target/bin/sparql.sh  --query=sparql/wadm-with-ref.rq --data=graph.n3
         rdf:type        oa:SpecificResource;
         oa:hasSelector  [ rdf:type            oa:FragmentSelector;
                           rdf:value           "tree=wadm&ref=John:1:3";
-                          dcterms:conformsTo  dts:;
-                          dts:isMember        [ rdf:type        dts:CiteableUnit;
-                                                dts:citeType    "verse";
-                                                dts:fromTree    "wadm";
-                                                dts:identifier  "John:1:3";
-                                                dts:level       3;
-                                                dts:parent      "John:1"
-                                              ]
+                          dcterms:conformsTo  dts:
                         ];
         oa:hasSelector  [ rdf:type   oa:XPathSelector;
                           rdf:value  "/Q{http://www.tei-c.org/ns/1.0}TEI[1]/Q{http://www.tei-c.org/ns/1.0}text[1]/Q{http://www.tei-c.org/ns/1.0}body[1]/Q{http://www.tei-c.org/ns/1.0}lg[1]/Q{http://www.tei-c.org/ns/1.0}lg[1]/Q{http://www.tei-c.org/ns/1.0}l[3]"
@@ -217,3 +279,5 @@ target/bin/sparql.sh  --query=sparql/wadm-with-ref.rq --data=graph.n3
         oa:hasSource    <https://coexist.org/b/john.xml>;
         dts:citeType    "verse" .
 ```
+
+Nice!
