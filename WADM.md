@@ -97,8 +97,10 @@ two ways:
 ```
 
 Note the first selector, that describes the text passage in the style,
-that we know from the DTS specifications, although using DTS als a
-OA-Fragment style is still unspecified. Let's change this!
+that we know from the DTS specifications, although using DTS as an
+OA-Fragment style is still unspecified. The proposed syntax in the
+`rdf:value` property is borrowed from RFC5147, which is used for the
+style of plain text selectors. Let's change this!
 
 
 How can we generate such a RDF-based description of the document part?
